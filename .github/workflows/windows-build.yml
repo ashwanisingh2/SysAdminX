@@ -1,0 +1,39 @@
+name: Windows Build and Publish
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-test-publish:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore app
+        run: dotnet restore .\SysAdminX.sln
+
+      - name: Build app
+        run: dotnet build .\SysAdminX.sln -c Release --no-restore
+
+      - name: Run tests
+        run: dotnet test .\tests\SysAdminX.Tests\SysAdminX.Tests.csproj -c Release --verbosity normal
+
+      - name: Publish portable EXE
+        run: dotnet publish .\src\SysAdminX\SysAdminX.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:PublishTrimmed=false
+
+      - name: Upload publish artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SysAdminX-win-x64-portable
+          path: src\SysAdminX\bin\Release\net8.0-windows\win-x64\publish\*
