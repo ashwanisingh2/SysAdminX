@@ -1,10 +1,11 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using SysAdminX.Core;
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.RemoteSupport.ViewModels;
 
-public sealed class RemoteSupportViewModel : ObservableObject
+public sealed class RemoteSupportViewModel : ObservableObject, IModuleMetadata
 {
     private readonly RemoteSupportService _service;
     private readonly RollingFileLogger _logger;
@@ -49,4 +50,13 @@ public sealed class RemoteSupportViewModel : ObservableObject
             ? $"Launched {SelectedTool.Name}."
             : $"Could not launch {SelectedTool.Name}. It may not be available on this Windows edition.";
     }
+
+    public string Id => "RemoteSupport";
+    public string Title => "RemoteSupport";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "RemoteSupport module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

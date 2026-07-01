@@ -1,10 +1,11 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using SysAdminX.Core;
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.Security.ViewModels;
 
-public sealed class SecurityViewModel : ObservableObject
+public sealed class SecurityViewModel : ObservableObject, IModuleMetadata
 {
     private readonly SecurityService _securityService;
     private readonly CsvExportService _csvExport;
@@ -94,4 +95,13 @@ public sealed class SecurityViewModel : ObservableObject
             : $"Exported {Services.Count} service(s) to {path}";
         if (path is not null) _csvExport.OpenFile(path);
     }
+
+    public string Id => "Security";
+    public string Title => "Security";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "Security module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

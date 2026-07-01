@@ -1,10 +1,11 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using SysAdminX.Core;
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.Winget.ViewModels;
 
-public sealed class WingetViewModel : ObservableObject
+public sealed class WingetViewModel : ObservableObject, IModuleMetadata
 {
     private readonly WingetService _wingetService;
     private readonly CsvExportService _csvExport;
@@ -172,4 +173,13 @@ public sealed class WingetViewModel : ObservableObject
             : $"Exported {Packages.Count} package(s) to {path}";
         if (path is not null) _csvExport.OpenFile(path);
     }
+
+    public string Id => "Winget";
+    public string Title => "Winget";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "Winget module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

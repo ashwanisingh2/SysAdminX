@@ -1,3 +1,4 @@
+using SysAdminX.Core;
 using System.Diagnostics;
 using System.IO;
 using Microsoft.Win32;
@@ -6,7 +7,7 @@ using SysAdminX.Services;
 
 namespace SysAdminX.Modules.Backup.ViewModels;
 
-public sealed class BackupViewModel : ObservableObject
+public sealed class BackupViewModel : ObservableObject, IModuleMetadata
 {
     private readonly BackupService _service;
     private readonly RollingFileLogger _logger;
@@ -108,4 +109,13 @@ public sealed class BackupViewModel : ObservableObject
         }
         catch (Exception ex) { _logger.Error("Could not open backup output.", ex); }
     }
+
+    public string Id => "Backup";
+    public string Title => "Backup";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "Backup module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

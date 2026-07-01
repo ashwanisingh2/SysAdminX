@@ -1,10 +1,11 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using SysAdminX.Core;
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.Sysinternals.ViewModels;
 
-public sealed class SysinternalsViewModel : ObservableObject
+public sealed class SysinternalsViewModel : ObservableObject, IModuleMetadata
 {
     private readonly SysinternalsService _service;
     private readonly SettingsService _settingsService;
@@ -113,4 +114,13 @@ public sealed class SysinternalsViewModel : ObservableObject
         catch (Exception ex) { StatusMessage = $"Download failed: {ex.Message}"; }
         finally { IsBusy = false; }
     }
+
+    public string Id => "Sysinternals";
+    public string Title => "Sysinternals";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "Sysinternals module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

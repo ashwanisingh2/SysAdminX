@@ -1,3 +1,4 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using SysAdminX.Core;
 using SysAdminX.Models;
@@ -5,7 +6,7 @@ using SysAdminX.Services;
 
 namespace SysAdminX.Modules.AiAssistant.ViewModels;
 
-public sealed class AiAssistantViewModel : ObservableObject
+public sealed class AiAssistantViewModel : ObservableObject, IModuleMetadata
 {
     private readonly AiAssistantService _assistant;
     private readonly SettingsService _settingsService;
@@ -289,4 +290,13 @@ public sealed class AiAssistantViewModel : ObservableObject
         try { System.Windows.Clipboard.SetText(text); _logger.Info("AI Assistant: command copied."); }
         catch (Exception ex) { _logger.Warn($"Clipboard copy failed: {ex.Message}"); }
     }
+
+    public string Id => "AiAssistant";
+    public string Title => "AiAssistant";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "AiAssistant module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

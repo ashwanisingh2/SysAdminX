@@ -1,10 +1,11 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using SysAdminX.Core;
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.HealthScore.ViewModels;
 
-public sealed class HealthScoreViewModel : ObservableObject
+public sealed class HealthScoreViewModel : ObservableObject, IModuleMetadata
 {
     private readonly HealthScoreService _service;
     private readonly RollingFileLogger _logger;
@@ -67,4 +68,13 @@ public sealed class HealthScoreViewModel : ObservableObject
         catch (Exception ex) { StatusMessage = $"Failed: {ex.Message}"; _logger.Error("Health score failed.", ex); }
         finally { IsBusy = false; }
     }
+
+    public string Id => "HealthScore";
+    public string Title => "HealthScore";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "HealthScore module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

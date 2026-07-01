@@ -1,10 +1,11 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using SysAdminX.Core;
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.Network.ViewModels;
 
-public sealed class NetworkViewModel : ObservableObject
+public sealed class NetworkViewModel : ObservableObject, IModuleMetadata
 {
     private readonly NetworkService _networkService;
     private readonly RollingFileLogger _logger;
@@ -166,4 +167,13 @@ public sealed class NetworkViewModel : ObservableObject
         }
         return ports.OrderBy(p => p).ToList();
     }
+
+    public string Id => "Network";
+    public string Title => "Network";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "Network module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

@@ -1,10 +1,11 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using SysAdminX.Core;
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.HardwareInventory.ViewModels;
 
-public sealed class HardwareInventoryViewModel : ObservableObject
+public sealed class HardwareInventoryViewModel : ObservableObject, IModuleMetadata
 {
     private readonly HardwareInventoryService _service;
     private readonly CsvExportService _csvExport;
@@ -58,4 +59,13 @@ public sealed class HardwareInventoryViewModel : ObservableObject
         StatusMessage = path is null ? "CSV export failed." : $"Exported to {path}";
         if (path is not null) _csvExport.OpenFile(path);
     }
+
+    public string Id => "HardwareInventory";
+    public string Title => "HardwareInventory";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "HardwareInventory module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

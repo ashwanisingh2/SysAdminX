@@ -1,10 +1,11 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using SysAdminX.Core;
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.Microsoft365.ViewModels;
 
-public sealed class Microsoft365ViewModel : ObservableObject
+public sealed class Microsoft365ViewModel : ObservableObject, IModuleMetadata
 {
     private readonly Microsoft365Service _service;
     private readonly RollingFileLogger _logger;
@@ -59,4 +60,13 @@ public sealed class Microsoft365ViewModel : ObservableObject
             _logger.Warn($"M365 clipboard copy failed: {ex.Message}");
         }
     }
+
+    public string Id => "Microsoft365";
+    public string Title => "Microsoft365";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "Microsoft365 module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

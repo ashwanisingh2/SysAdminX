@@ -1,3 +1,4 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
@@ -8,7 +9,7 @@ using SysAdminX.Services;
 
 namespace SysAdminX.Modules.Settings.ViewModels;
 
-public sealed class SettingsViewModel : ObservableObject
+public sealed class SettingsViewModel : ObservableObject, IModuleMetadata
 {
     private readonly SettingsService _settingsService;
     private readonly AppThemeService _themeService;
@@ -170,4 +171,13 @@ public sealed class SettingsViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectedLanguage));
         _themeService.ApplyTheme(_settingsService.Settings.Theme);
     }
+
+    public string Id => "Settings";
+    public string Title => "Settings";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "Settings module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

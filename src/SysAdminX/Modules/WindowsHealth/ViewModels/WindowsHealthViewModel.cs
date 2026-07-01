@@ -1,3 +1,4 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using System.Windows.Threading;
 using SysAdminX.Core;
@@ -6,7 +7,7 @@ using SysAdminX.Services;
 
 namespace SysAdminX.Modules.WindowsHealth.ViewModels;
 
-public sealed class WindowsHealthViewModel : ObservableObject
+public sealed class WindowsHealthViewModel : ObservableObject, IModuleMetadata
 {
     private readonly WindowsHealthService _healthService;
     private readonly RollingFileLogger _logger;
@@ -180,4 +181,13 @@ public sealed class WindowsHealthViewModel : ObservableObject
 
     private static string FormatUptime(TimeSpan uptime)
         => $"{(int)uptime.TotalDays}d {uptime.Hours}h {uptime.Minutes}m";
+
+    public string Id => "WindowsHealth";
+    public string Title => "WindowsHealth";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "WindowsHealth module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

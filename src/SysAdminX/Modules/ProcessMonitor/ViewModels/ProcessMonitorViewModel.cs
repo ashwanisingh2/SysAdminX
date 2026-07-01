@@ -1,3 +1,4 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Threading;
@@ -6,7 +7,7 @@ using SysAdminX.Services;
 
 namespace SysAdminX.Modules.ProcessMonitor.ViewModels;
 
-public sealed class ProcessMonitorViewModel : ObservableObject
+public sealed class ProcessMonitorViewModel : ObservableObject, IModuleMetadata
 {
     private readonly ProcessMonitorService _service;
     private readonly RollingFileLogger _logger;
@@ -84,4 +85,13 @@ public sealed class ProcessMonitorViewModel : ObservableObject
             : $"Could not end '{name}'. It may be protected or require administrator rights.";
         _ = RefreshAsync();
     }
+
+    public string Id => "ProcessMonitor";
+    public string Title => "ProcessMonitor";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "ProcessMonitor module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

@@ -1,0 +1,69 @@
+<UserControl x:Class="SysAdminX.Modules.HomeDashboard.Views.HomeDashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Hero section -->
+        <Border Grid.Row="0" Style="{StaticResource Card}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="100" Height="100" CornerRadius="50" BorderBrush="{DynamicResource SuccessBrush}" BorderThickness="6" Margin="0,0,20,0">
+                    <TextBlock Text="{Binding HealthScore}" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="System Health" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{Binding Subtitle}" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,5,0,0" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- KPIs -->
+        <WrapPanel Grid.Row="1" Orientation="Horizontal">
+            <Border Style="{StaticResource TileCardStyle}">
+                <StackPanel Margin="10">
+                    <TextBlock Text="CPU" Style="{StaticResource MutedTextBlockStyle}" />
+                    <TextBlock Text="{Binding CpuUsage}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource TileCardStyle}">
+                <StackPanel Margin="10">
+                    <TextBlock Text="RAM" Style="{StaticResource MutedTextBlockStyle}" />
+                    <TextBlock Text="{Binding RamUsage}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource TileCardStyle}">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Disk Free" Style="{StaticResource MutedTextBlockStyle}" />
+                    <TextBlock Text="{Binding DiskFree}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource TileCardStyle}">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Pending Updates" Style="{StaticResource MutedTextBlockStyle}" />
+                    <TextBlock Text="{Binding PendingUpdates}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+        </WrapPanel>
+
+        <!-- Actions -->
+        <Border Grid.Row="2" Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="Quick Actions" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
+                <WrapPanel>
+                    <Button Content="Run Diagnostics" Style="{StaticResource SecondaryButton}" Margin="0,0,10,10" />
+                    <Button Content="System Cleanup" Style="{StaticResource SecondaryButton}" Margin="0,0,10,10" />
+                    <Button Content="Backup Now" Style="{StaticResource SecondaryButton}" Margin="0,0,10,10" />
+                    <Button Content="Support Bundle" Style="{StaticResource SecondaryButton}" Margin="0,0,10,10" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

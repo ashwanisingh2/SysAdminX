@@ -1,3 +1,4 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
@@ -7,7 +8,7 @@ using SysAdminX.Services;
 
 namespace SysAdminX.Modules.LiveDiagnostics.ViewModels;
 
-public sealed class LiveDiagnosticsViewModel : ObservableObject
+public sealed class LiveDiagnosticsViewModel : ObservableObject, IModuleMetadata
 {
     private readonly LiveDiagnosticsService _diagnosticsService;
     private readonly PdfReportWriter _pdfReportWriter;
@@ -154,4 +155,13 @@ public sealed class LiveDiagnosticsViewModel : ObservableObject
             _logger.Error("Could not open report.", ex);
         }
     }
+
+    public string Id => "LiveDiagnostics";
+    public string Title => "LiveDiagnostics";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "LiveDiagnostics module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

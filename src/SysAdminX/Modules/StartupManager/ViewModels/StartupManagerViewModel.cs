@@ -1,10 +1,11 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using SysAdminX.Core;
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.StartupManager.ViewModels;
 
-public sealed class StartupManagerViewModel : ObservableObject
+public sealed class StartupManagerViewModel : ObservableObject, IModuleMetadata
 {
     private readonly StartupManagerService _service;
     private readonly RollingFileLogger _logger;
@@ -82,4 +83,13 @@ public sealed class StartupManagerViewModel : ObservableObject
             StatusMessage = $"Could not change '{name}'. Machine-level entries may need administrator rights.";
         }
     }
+
+    public string Id => "StartupManager";
+    public string Title => "StartupManager";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "StartupManager module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

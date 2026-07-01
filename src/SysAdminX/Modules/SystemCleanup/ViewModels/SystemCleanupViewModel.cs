@@ -1,3 +1,4 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using System.Windows;
 using SysAdminX.Core;
@@ -5,7 +6,7 @@ using SysAdminX.Services;
 
 namespace SysAdminX.Modules.SystemCleanup.ViewModels;
 
-public sealed class SystemCleanupViewModel : ObservableObject
+public sealed class SystemCleanupViewModel : ObservableObject, IModuleMetadata
 {
     private readonly CleanupService _service;
     private readonly RollingFileLogger _logger;
@@ -126,4 +127,13 @@ public sealed class SystemCleanupViewModel : ObservableObject
         while (value >= 1024 && unit < units.Length - 1) { value /= 1024; unit++; }
         return $"{value:0.##} {units[unit]}";
     }
+
+    public string Id => "SystemCleanup";
+    public string Title => "SystemCleanup";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "SystemCleanup module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

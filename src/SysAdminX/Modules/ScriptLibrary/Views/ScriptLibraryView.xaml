@@ -1,0 +1,8 @@
+<UserControl x:Class="SysAdminX.Modules.ScriptLibrary.Views.ScriptLibraryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <Grid>
+        <TextBlock Text="Welcome to ScriptLibrary" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+    </Grid>
+</UserControl>

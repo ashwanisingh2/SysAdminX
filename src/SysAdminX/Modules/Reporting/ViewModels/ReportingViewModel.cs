@@ -1,3 +1,4 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using SysAdminX.Core;
 using SysAdminX.Models;
@@ -5,7 +6,7 @@ using SysAdminX.Services;
 
 namespace SysAdminX.Modules.Reporting.ViewModels;
 
-public sealed class ReportingViewModel : ObservableObject
+public sealed class ReportingViewModel : ObservableObject, IModuleMetadata
 {
     private readonly ReportCatalogService _catalogService;
     private readonly RollingFileLogger _logger;
@@ -94,4 +95,13 @@ public sealed class ReportingViewModel : ObservableObject
         if (!_catalogService.OpenFolder())
             StatusMessage = "Could not open Reports folder. Check logs.";
     }
+
+    public string Id => "Reporting";
+    public string Title => "Reporting";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "Reporting module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

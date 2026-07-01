@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AppTitle" xml:space="preserve">
+    <value>सिस्टम एडमिन एक्स</value>
+  </data>
+  <data name="AppSubtitle" xml:space="preserve">
+    <value>पोर्टेबल विंडोज आईटी एडमिन टूलकिट</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>डैशबोर्ड</value>
+  </data>
+  <data name="Management" xml:space="preserve">
+    <value>प्रबंधन</value>
+  </data>
+  <data name="Diagnostics" xml:space="preserve">
+    <value>निदान</value>
+  </data>
+  <data name="Security" xml:space="preserve">
+    <value>सुरक्षा</value>
+  </data>
+  <data name="Network" xml:space="preserve">
+    <value>नेटवर्क</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>उपकरण</value>
+  </data>
+  <data name="Enterprise" xml:space="preserve">
+    <value>एंटरप्राइज</value>
+  </data>
+</root>

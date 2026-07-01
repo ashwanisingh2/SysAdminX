@@ -66,6 +66,20 @@
                          BorderThickness="0"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                          Margin="14,0,14,0">
+                    <ListBox.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}" 
+                                               FontSize="12" 
+                                               Foreground="{DynamicResource TextSecondaryBrush}" 
+                                               Margin="10,12,0,4" 
+                                               FontWeight="SemiBold" 
+                                               Typography.Capitals="AllSmallCaps" />
+                                </DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                        </GroupStyle>
+                    </ListBox.GroupStyle>
                     <ListBox.ItemContainerStyle>
                         <Style TargetType="ListBoxItem">
                             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
@@ -119,10 +133,32 @@
         <Grid Grid.Column="1" Margin="30">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <Border Grid.Row="0"
+            <!-- Breadcrumb -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16" VerticalAlignment="Center">
+                <TextBlock Text="{Binding SelectedModule.Category}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="14" />
+                <TextBlock Text=" &#xE72A; " FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10" VerticalAlignment="Center" Margin="4,0" />
+                <TextBlock Text="{Binding SelectedModule.Title}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                
+                <!-- Admin Shield Icon -->
+                <TextBlock Text="&#xE7EF;" FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource AccentBrush}" FontSize="14" VerticalAlignment="Center" Margin="8,0,0,0" ToolTip="Requires Administrator">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedModule.RequiresAdministrator}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+
+            <Border Grid.Row="1"
                     Background="#2A1F12"
                     BorderBrush="{DynamicResource WarnBrush}"
                     BorderThickness="1"
@@ -164,8 +200,42 @@
                 </Grid>
             </Border>
 
-            <ContentControl Grid.Row="1"
+            <ContentControl Grid.Row="2"
                             Content="{Binding CurrentViewModel}" />
         </Grid>
+
+        <!-- Command Palette Overlay -->
+        <Border x:Name="CommandPaletteOverlay" 
+                Visibility="Collapsed" 
+                Background="#99000000" 
+                Grid.ColumnSpan="2">
+            <Border Background="{DynamicResource CardBackgroundBrush}"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Center"
+                    Width="600"
+                    Margin="0,100,0,0"
+                    CornerRadius="14"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                    BorderThickness="1"
+                    Padding="18">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="10,0,10,0" />
+                        <TextBox x:Name="CommandPaletteSearchBox" Grid.Column="1"
+                                 Background="Transparent" BorderThickness="0" Padding="0,10"
+                                 FontSize="16"
+                                 VerticalContentAlignment="Center"
+                                 Foreground="{DynamicResource TextPrimaryBrush}"
+                                 Text="Search commands..." />
+                    </Grid>
+                    <!-- ListBox for commands goes here later -->
+                </StackPanel>
+            </Border>
+        </Border>
     </Grid>
 </Window>

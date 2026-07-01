@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AppTitle" xml:space="preserve">
+    <value>SysAdminX</value>
+  </data>
+  <data name="AppSubtitle" xml:space="preserve">
+    <value>Portable Windows IT Admin Toolkit</value>
+  </data>
+</root>

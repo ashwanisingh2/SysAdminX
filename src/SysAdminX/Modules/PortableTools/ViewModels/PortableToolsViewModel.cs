@@ -1,10 +1,11 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using SysAdminX.Core;
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.PortableTools.ViewModels;
 
-public sealed class PortableToolsViewModel : ObservableObject
+public sealed class PortableToolsViewModel : ObservableObject, IModuleMetadata
 {
     private readonly PortableToolsService _service;
     private readonly RollingFileLogger _logger;
@@ -29,4 +30,13 @@ public sealed class PortableToolsViewModel : ObservableObject
             ? $"Launched {tool.Name}."
             : $"Could not launch {tool.Name}. It may require elevation or a different Windows edition.";
     }
+
+    public string Id => "PortableTools";
+    public string Title => "PortableTools";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "PortableTools module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

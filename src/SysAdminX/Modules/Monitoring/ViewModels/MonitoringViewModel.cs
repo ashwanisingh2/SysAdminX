@@ -1,3 +1,4 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using System.Windows.Threading;
 using SysAdminX.Core;
@@ -5,7 +6,7 @@ using SysAdminX.Services;
 
 namespace SysAdminX.Modules.Monitoring.ViewModels;
 
-public sealed class MonitoringViewModel : ObservableObject
+public sealed class MonitoringViewModel : ObservableObject, IModuleMetadata
 {
     private const int HistoryWindow = 60; // keep last 60 samples
 
@@ -109,4 +110,13 @@ public sealed class MonitoringViewModel : ObservableObject
         while (history.Count > HistoryWindow)
             history.RemoveAt(0);
     }
+
+    public string Id => "Monitoring";
+    public string Title => "Monitoring";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "Monitoring module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

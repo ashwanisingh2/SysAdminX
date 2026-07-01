@@ -1,3 +1,26 @@
+# SysAdminX v2.0 - Mega Refactor
+
+![Build Status](https://github.com/ashwanisingh2/SysAdminX/actions/workflows/dotnet-desktop.yml/badge.svg)
+
+SysAdminX is a portable Windows IT admin toolkit built with .NET 8 WPF. Zero telemetry. Offline-first.
+
+## New Modules Added in v2.0
+| Icon | Module | Category | Admin Required |
+|---|---|---|---|
+| &#xE80F; | Home Dashboard | Dashboard | No |
+| &#xEA07; | Services Manager | Management | Yes |
+| &#xE8F2; | Scheduled Tasks | Management | No |
+| &#xE914; | Windows Update | Management | Yes |
+| &#xE716; | User Accounts | Management | Yes |
+| &#xE946; | Driver Manager | Management | No |
+| &#xE9F4; | Event Viewer Analyzer | Diagnostics | No |
+| &#xE823; | Registry Tools | Tools | Yes |
+| &#xE713; | Defender Center | Security | No |
+| &#xE75F; | Remote PowerShell | Enterprise | Yes |
+
+*See [docs/MODULES.md](docs/MODULES.md) for the full list of 48 modules.*
+
+
 # SysAdminX
 
 SysAdminX is a portable Windows IT admin toolkit built with C#/.NET 8 and WPF using a Windows 11 Settings-style Fluent visual shell.
@@ -128,3 +151,4 @@ cd SysAdminX
 - The UI is WPF with Fluent/WinUI-inspired styling and Windows dark title bar/Mica hints through DWM where supported. It avoids installer-only runtime dependencies.
 - Some WMI checks, Windows Update COM checks, and SMART data may require local admin privileges or may be unavailable depending on hardware/vendor/provider support.
 - Actual WinUI 3 controls are not used; this is WPF with Fluent-style design to preserve portable single-file distribution.
+

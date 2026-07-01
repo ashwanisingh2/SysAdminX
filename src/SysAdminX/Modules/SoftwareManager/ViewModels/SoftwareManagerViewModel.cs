@@ -1,3 +1,4 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows.Data;
@@ -6,7 +7,7 @@ using SysAdminX.Services;
 
 namespace SysAdminX.Modules.SoftwareManager.ViewModels;
 
-public sealed class SoftwareManagerViewModel : ObservableObject
+public sealed class SoftwareManagerViewModel : ObservableObject, IModuleMetadata
 {
     private readonly SoftwareManagerService _service;
     private readonly CsvExportService _csvExport;
@@ -104,4 +105,13 @@ public sealed class SoftwareManagerViewModel : ObservableObject
             : $"Exported {Programs.Count} program(s) to {path}";
         if (path is not null) _csvExport.OpenFile(path);
     }
+
+    public string Id => "SoftwareManager";
+    public string Title => "SoftwareManager";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "SoftwareManager module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }

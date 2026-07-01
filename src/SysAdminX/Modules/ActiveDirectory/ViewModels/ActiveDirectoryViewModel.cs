@@ -1,3 +1,4 @@
+using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using System.Runtime.Versioning;
 using SysAdminX.Core;
@@ -6,7 +7,7 @@ using SysAdminX.Services;
 namespace SysAdminX.Modules.ActiveDirectory.ViewModels;
 
 [SupportedOSPlatform("windows")]
-public sealed class ActiveDirectoryViewModel : ObservableObject
+public sealed class ActiveDirectoryViewModel : ObservableObject, IModuleMetadata
 {
     private readonly ActiveDirectoryService _service;
     private readonly RollingFileLogger _logger;
@@ -114,4 +115,13 @@ public sealed class ActiveDirectoryViewModel : ObservableObject
         }
         finally { IsBusy = false; }
     }
+
+    public string Id => "ActiveDirectory";
+    public string Title => "ActiveDirectory";
+    public string IconGlyph => "\uE9D9";
+    public string Category => "Management";
+    public string Description => "ActiveDirectory module.";
+    public bool RequiresAdministrator => false;
+    public int SortOrder => 10;
+    public RiskLevel Risk => RiskLevel.Low;
 }
