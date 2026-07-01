@@ -28,6 +28,10 @@ project.lock.json
 project.fragment.lock.json
 artifacts/
 
+# Portable build output / packaged binaries (publish to GitHub Releases instead)
+dist/
+*.zip
+
 # Rider / IntelliJ / VS Code
 .idea/
 *.sln.iml

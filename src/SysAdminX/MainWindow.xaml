@@ -41,7 +41,26 @@
                     </StackPanel>
                 </Button>
 
-                <ListBox ItemsSource="{Binding Modules}"
+                <Border DockPanel.Dock="Top" Margin="18,0,18,10"
+                        Background="{DynamicResource InputBackgroundBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        BorderThickness="1" CornerRadius="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="10,0,6,0" />
+                        <TextBox Grid.Column="1" Text="{Binding ModuleSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                 Background="Transparent" BorderThickness="0" Padding="0,7,10,7"
+                                 VerticalContentAlignment="Center"
+                                 Foreground="{DynamicResource TextPrimaryBrush}"
+                                 ToolTip="Search modules" />
+                    </Grid>
+                </Border>
+
+                <ListBox ItemsSource="{Binding ModulesView}"
                          SelectedItem="{Binding SelectedModule, Mode=TwoWay}"
                          Background="Transparent"
                          BorderThickness="0"

@@ -57,6 +57,22 @@ public sealed class SettingsService
         _logger.Info("Settings reset to defaults.");
     }
 
+    /// <summary>Returns the decrypted Gemini API key, or null if none is stored.</summary>
+    public string? GetGeminiApiKey()
+        => SecureStorage.Unprotect(Settings.GeminiApiKeyProtected);
+
+    /// <summary>Encrypts and stores the Gemini API key (or clears it when null/empty), then saves.</summary>
+    public void SetGeminiApiKey(string? plainKey)
+    {
+        Settings.GeminiApiKeyProtected = string.IsNullOrWhiteSpace(plainKey)
+            ? null
+            : SecureStorage.Protect(plainKey.Trim());
+        Save();
+        _logger.Info("Gemini API key updated (stored encrypted with DPAPI).");
+    }
+
+    public bool HasGeminiApiKey => !string.IsNullOrWhiteSpace(Settings.GeminiApiKeyProtected);
+
     public void Save()
     {
         try

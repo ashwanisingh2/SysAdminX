@@ -9,6 +9,30 @@
              xmlns:settingsViews="clr-namespace:SysAdminX.Modules.Settings.Views"
              xmlns:reportingVm="clr-namespace:SysAdminX.Modules.Reporting.ViewModels"
              xmlns:reportingViews="clr-namespace:SysAdminX.Modules.Reporting.Views"
+             xmlns:networkVm="clr-namespace:SysAdminX.Modules.Network.ViewModels"
+             xmlns:networkViews="clr-namespace:SysAdminX.Modules.Network.Views"
+             xmlns:wingetVm="clr-namespace:SysAdminX.Modules.Winget.ViewModels"
+             xmlns:wingetViews="clr-namespace:SysAdminX.Modules.Winget.Views"
+             xmlns:securityVm="clr-namespace:SysAdminX.Modules.Security.ViewModels"
+             xmlns:securityViews="clr-namespace:SysAdminX.Modules.Security.Views"
+             xmlns:sysinternalsVm="clr-namespace:SysAdminX.Modules.Sysinternals.ViewModels"
+             xmlns:sysinternalsViews="clr-namespace:SysAdminX.Modules.Sysinternals.Views"
+             xmlns:aiVm="clr-namespace:SysAdminX.Modules.AiAssistant.ViewModels"
+             xmlns:aiViews="clr-namespace:SysAdminX.Modules.AiAssistant.Views"
+             xmlns:softwareVm="clr-namespace:SysAdminX.Modules.SoftwareManager.ViewModels"
+             xmlns:softwareViews="clr-namespace:SysAdminX.Modules.SoftwareManager.Views"
+             xmlns:backupVm="clr-namespace:SysAdminX.Modules.Backup.ViewModels"
+             xmlns:backupViews="clr-namespace:SysAdminX.Modules.Backup.Views"
+             xmlns:monitoringVm="clr-namespace:SysAdminX.Modules.Monitoring.ViewModels"
+             xmlns:monitoringViews="clr-namespace:SysAdminX.Modules.Monitoring.Views"
+             xmlns:adVm="clr-namespace:SysAdminX.Modules.ActiveDirectory.ViewModels"
+             xmlns:adViews="clr-namespace:SysAdminX.Modules.ActiveDirectory.Views"
+             xmlns:remoteVm="clr-namespace:SysAdminX.Modules.RemoteSupport.ViewModels"
+             xmlns:remoteViews="clr-namespace:SysAdminX.Modules.RemoteSupport.Views"
+             xmlns:m365Vm="clr-namespace:SysAdminX.Modules.Microsoft365.ViewModels"
+             xmlns:m365Views="clr-namespace:SysAdminX.Modules.Microsoft365.Views"
+             xmlns:portableVm="clr-namespace:SysAdminX.Modules.PortableTools.ViewModels"
+             xmlns:portableViews="clr-namespace:SysAdminX.Modules.PortableTools.Views"
              xmlns:placeholderVm="clr-namespace:SysAdminX.Modules.Placeholders.ViewModels"
              xmlns:placeholderViews="clr-namespace:SysAdminX.Modules.Placeholders.Views">
     <Application.Resources>
@@ -16,6 +40,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Styles/ThemeResources.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
 
             <DataTemplate DataType="{x:Type healthVm:WindowsHealthViewModel}">
                 <healthViews:WindowsHealthView />
@@ -28,6 +54,42 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type reportingVm:ReportingViewModel}">
                 <reportingViews:ReportingView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type networkVm:NetworkViewModel}">
+                <networkViews:NetworkView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type wingetVm:WingetViewModel}">
+                <wingetViews:WingetView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type securityVm:SecurityViewModel}">
+                <securityViews:SecurityView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type sysinternalsVm:SysinternalsViewModel}">
+                <sysinternalsViews:SysinternalsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type aiVm:AiAssistantViewModel}">
+                <aiViews:AiAssistantView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type softwareVm:SoftwareManagerViewModel}">
+                <softwareViews:SoftwareManagerView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type backupVm:BackupViewModel}">
+                <backupViews:BackupView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type monitoringVm:MonitoringViewModel}">
+                <monitoringViews:MonitoringView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type adVm:ActiveDirectoryViewModel}">
+                <adViews:ActiveDirectoryView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type remoteVm:RemoteSupportViewModel}">
+                <remoteViews:RemoteSupportView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type m365Vm:Microsoft365ViewModel}">
+                <m365Views:Microsoft365View />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type portableVm:PortableToolsViewModel}">
+                <portableViews:PortableToolsView />
             </DataTemplate>
             <DataTemplate DataType="{x:Type placeholderVm:PlaceholderModuleViewModel}">
                 <placeholderViews:PlaceholderView />

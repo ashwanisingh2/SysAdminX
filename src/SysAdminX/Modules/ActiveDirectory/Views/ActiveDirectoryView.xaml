@@ -1,0 +1,60 @@
+<UserControl x:Class="SysAdminX.Modules.ActiveDirectory.Views.ActiveDirectoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Active Directory" Style="{StaticResource PageTitleStyle}" />
+                    <TextBlock Text="Search domain users, groups, and computers. Requires a domain-joined machine." Style="{StaticResource MutedTextBlockStyle}" FontSize="14" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="Reconnect" Command="{Binding RefreshEnvCommand}" VerticalAlignment="Top" />
+            </Grid>
+
+            <WrapPanel Margin="0,0,0,8">
+                <Border Style="{StaticResource CardStyle}" Width="300" MinHeight="90">
+                    <StackPanel>
+                        <TextBlock Text="Domain" Style="{StaticResource MutedTextBlockStyle}" />
+                        <TextBlock Text="{Binding DomainName}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}" Width="300" MinHeight="90">
+                    <StackPanel>
+                        <TextBlock Text="Forest" Style="{StaticResource MutedTextBlockStyle}" />
+                        <TextBlock Text="{Binding ForestName}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}" Width="360" MinHeight="90">
+                    <StackPanel>
+                        <TextBlock Text="Domain Controllers" Style="{StaticResource MutedTextBlockStyle}" />
+                        <TextBlock Text="{Binding DcSummary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource MutedTextBlockStyle}" Margin="0,0,0,14" TextWrapping="Wrap" />
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                <ComboBox ItemsSource="{Binding ObjectTypes}" SelectedIndex="{Binding SelectedTypeIndex}" Width="150" Margin="0,0,10,0" />
+                <TextBox Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}" Width="360" Padding="8,6" Margin="0,0,10,0" ToolTip="Name, account, email, or host" />
+                <Button Content="Search" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SearchCommand}" />
+            </StackPanel>
+
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="16" Padding="1" Margin="0,0,0,22">
+                <DataGrid ItemsSource="{Binding Results}" MinHeight="380">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="1.4*" />
+                        <DataGridTextColumn Header="Account" Binding="{Binding AccountName}" Width="1*" />
+                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="1.4*" />
+                        <DataGridTextColumn Header="Host" Binding="{Binding HostName}" Width="1.2*" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="0.7*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

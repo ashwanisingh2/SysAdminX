@@ -1,0 +1,134 @@
+<UserControl x:Class="SysAdminX.Modules.AiAssistant.Views.AiAssistantView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="AI Assistant" Style="{StaticResource PageTitleStyle}" />
+            <TextBlock Text="Offline troubleshooting playbooks, a PowerShell command generator, and optional online AI (Google Gemini or local Ollama)." Style="{StaticResource MutedTextBlockStyle}" FontSize="14" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding ModeText}" Style="{StaticResource MutedTextBlockStyle}" FontSize="12" Margin="0,4,0,16" TextWrapping="Wrap" />
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="AI provider" FontWeight="SemiBold" FontSize="17" Margin="0,0,0,8" />
+                    <ComboBox ItemsSource="{Binding Providers}" SelectedIndex="{Binding ProviderIndex}" Width="360" HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14" Visibility="{Binding IsGeminiSelected, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                        <TextBlock Text="&#xE9CE;" FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource AccentBrush}" FontSize="16" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBlock Text="Google Gemini (cloud)" FontWeight="SemiBold" FontSize="17" />
+                    </StackPanel>
+                    <TextBlock TextWrapping="Wrap" Style="{StaticResource MutedTextBlockStyle}" FontSize="12" Margin="0,0,0,12"
+                               Text="Get a free API key from Google AI Studio (aistudio.google.com/apikey), paste it below, then Save &amp; Activate. Your key is encrypted with Windows DPAPI and never stored as plain text." />
+                    <TextBlock Text="API key" Style="{StaticResource MutedTextBlockStyle}" />
+                    <TextBox Text="{Binding GeminiApiKey, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" Margin="0,6,0,12" FontFamily="Consolas" />
+                    <TextBlock Text="Model" Style="{StaticResource MutedTextBlockStyle}" />
+                    <TextBox Text="{Binding GeminiModel, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" Margin="0,6,0,12" Width="280" HorizontalAlignment="Left"
+                             ToolTip="e.g. gemini-1.5-flash, gemini-1.5-pro, gemini-2.0-flash" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="Save &amp; Activate" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SaveGeminiCommand}" Margin="0,0,10,0" />
+                        <Button Content="Test connection" Command="{Binding TestGeminiCommand}" Margin="0,0,10,0" />
+                        <Button Content="Remove key" Command="{Binding ClearGeminiCommand}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding GeminiStatus}" Style="{StaticResource MutedTextBlockStyle}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,18" Visibility="{Binding IsOllamaSelected, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                        <TextBlock Text="&#xE977;" FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource AccentBrush}" FontSize="16" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBlock Text="Ollama (local, no key)" FontWeight="SemiBold" FontSize="17" />
+                    </StackPanel>
+                    <TextBlock TextWrapping="Wrap" Style="{StaticResource MutedTextBlockStyle}" FontSize="12" Margin="0,0,0,12"
+                               Text="Install Ollama from ollama.com and pull a model (e.g. run: ollama pull llama3.2). Fully private — nothing leaves your PC, no API key needed." />
+                    <TextBlock Text="Endpoint" Style="{StaticResource MutedTextBlockStyle}" />
+                    <TextBox Text="{Binding OllamaEndpoint, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" Margin="0,6,0,12" Width="320" HorizontalAlignment="Left" />
+                    <TextBlock Text="Model" Style="{StaticResource MutedTextBlockStyle}" />
+                    <TextBox Text="{Binding OllamaModel, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" Margin="0,6,0,12" Width="280" HorizontalAlignment="Left"
+                             ToolTip="e.g. llama3.2, phi3, mistral, qwen2.5" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="Save &amp; Activate" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SaveOllamaCommand}" Margin="0,0,10,0" />
+                        <Button Content="Test connection" Command="{Binding TestOllamaCommand}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding OllamaStatus}" Style="{StaticResource MutedTextBlockStyle}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Troubleshoot a problem" Style="{StaticResource SectionTitleStyle}" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <TextBox Text="{Binding Question, UpdateSourceTrigger=PropertyChanged}" Width="480" Padding="8,6" Margin="0,0,10,0"
+                         ToolTip="e.g. slow boot, high cpu, no internet, disk full, printer, bluescreen" />
+                <Button Content="Get help" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding AskCommand}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock Text="Answer" Style="{StaticResource MutedTextBlockStyle}" />
+                    <TextBlock Text="{Binding Answer}" TextWrapping="Wrap" FontSize="15" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding Steps}" Margin="0,0,0,10">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="0,3">
+                            <TextBlock Text="&#x2022;" Foreground="{DynamicResource AccentBrush}" Margin="4,0,10,0" />
+                            <TextBlock Text="{Binding}" TextWrapping="Wrap" Width="720" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <ItemsControl ItemsSource="{Binding SuggestedCommands}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{DynamicResource InputBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding}" FontFamily="Consolas" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                <Button Grid.Column="1" Content="Copy" Margin="10,0,0,0"
+                                        Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="PowerShell command generator" Style="{StaticResource SectionTitleStyle}" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <TextBox Text="{Binding CommandIntent, UpdateSourceTrigger=PropertyChanged}" Width="480" Padding="8,6" Margin="0,0,10,0"
+                         ToolTip="e.g. list processes, disk free space, restart service, installed apps, flush dns, firewall" />
+                <Button Content="Generate" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding GenerateCommand}" />
+            </StackPanel>
+
+            <ItemsControl ItemsSource="{Binding GeneratedCommands}" Margin="0,0,0,22">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{DynamicResource InputBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,8">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Description}" Style="{StaticResource MutedTextBlockStyle}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <Button Grid.Column="1" Content="Copy" Margin="10,0,0,0"
+                                            Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding Command}" />
+                                </Grid>
+                                <TextBlock Text="{Binding Command}" FontFamily="Consolas" TextWrapping="Wrap" Margin="0,8,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

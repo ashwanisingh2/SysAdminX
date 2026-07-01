@@ -14,49 +14,49 @@
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
                     <TextBlock Text="Last update: " Style="{StaticResource MutedTextBlockStyle}" VerticalAlignment="Center" />
-                    <TextBlock Text="{Binding LastUpdatedDisplay}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                    <TextBlock Text="{Binding LastUpdatedDisplay, Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,16,0" />
                     <Button Content="Refresh now" Command="{Binding RefreshCommand}" />
                 </StackPanel>
             </Grid>
 
-            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource MutedTextBlockStyle}" Margin="0,0,0,14" />
+            <TextBlock Text="{Binding StatusMessage, Mode=OneWay}" Style="{StaticResource MutedTextBlockStyle}" Margin="0,0,0,14" />
 
             <WrapPanel>
                 <Border Style="{StaticResource CardStyle}" Width="230" MinHeight="140">
                     <StackPanel>
                         <TextBlock Text="CPU Usage" Style="{StaticResource MutedTextBlockStyle}" />
-                        <TextBlock Text="{Binding CpuUsageText}" FontSize="36" FontWeight="SemiBold" Margin="0,6,0,8" />
-                        <ProgressBar Minimum="0" Maximum="100" Height="8" Value="{Binding CpuUsagePercent}" Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource BorderSubtleBrush}" />
+                        <TextBlock Text="{Binding CpuUsageText, Mode=OneWay}" FontSize="36" FontWeight="SemiBold" Margin="0,6,0,8" />
+                        <ProgressBar Minimum="0" Maximum="100" Height="8" Value="{Binding CpuUsagePercent, Mode=OneWay}" Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource BorderSubtleBrush}" />
                     </StackPanel>
                 </Border>
 
                 <Border Style="{StaticResource CardStyle}" Width="260" MinHeight="140">
                     <StackPanel>
                         <TextBlock Text="RAM Usage" Style="{StaticResource MutedTextBlockStyle}" />
-                        <TextBlock Text="{Binding MemoryUsageText}" FontSize="36" FontWeight="SemiBold" Margin="0,6,0,8" />
-                        <ProgressBar Minimum="0" Maximum="100" Height="8" Value="{Binding MemoryUsagePercent}" Foreground="{DynamicResource AccentAltBrush}" Background="{DynamicResource BorderSubtleBrush}" />
-                        <TextBlock Text="{Binding MemorySummary}" Style="{StaticResource MutedTextBlockStyle}" Margin="0,10,0,0" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding MemoryUsageText, Mode=OneWay}" FontSize="36" FontWeight="SemiBold" Margin="0,6,0,8" />
+                        <ProgressBar Minimum="0" Maximum="100" Height="8" Value="{Binding MemoryUsagePercent, Mode=OneWay}" Foreground="{DynamicResource AccentAltBrush}" Background="{DynamicResource BorderSubtleBrush}" />
+                        <TextBlock Text="{Binding MemorySummary, Mode=OneWay}" Style="{StaticResource MutedTextBlockStyle}" Margin="0,10,0,0" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </Border>
 
                 <Border Style="{StaticResource CardStyle}" Width="360" MinHeight="140">
                     <StackPanel>
                         <TextBlock Text="Operating System" Style="{StaticResource MutedTextBlockStyle}" />
-                        <TextBlock Text="{Binding OsDisplay}" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,8,0,0" />
+                        <TextBlock Text="{Binding OsDisplay, Mode=OneWay}" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,8,0,0" />
                     </StackPanel>
                 </Border>
 
                 <Border Style="{StaticResource CardStyle}" Width="210" MinHeight="140">
                     <StackPanel>
                         <TextBlock Text="Uptime" Style="{StaticResource MutedTextBlockStyle}" />
-                        <TextBlock Text="{Binding UptimeDisplay}" FontSize="31" FontWeight="SemiBold" Margin="0,8,0,0" />
+                        <TextBlock Text="{Binding UptimeDisplay, Mode=OneWay}" FontSize="31" FontWeight="SemiBold" Margin="0,8,0,0" />
                     </StackPanel>
                 </Border>
 
                 <Border Style="{StaticResource CardStyle}" Width="230" MinHeight="140">
                     <StackPanel>
                         <TextBlock Text="Pending Updates" Style="{StaticResource MutedTextBlockStyle}" />
-                        <TextBlock Text="{Binding PendingUpdatesDisplay}" FontSize="36" FontWeight="SemiBold" Margin="0,8,0,0" />
+                        <TextBlock Text="{Binding PendingUpdatesDisplay, Mode=OneWay}" FontSize="36" FontWeight="SemiBold" Margin="0,8,0,0" />
                         <TextBlock Text="Windows Update COM count" Style="{StaticResource MutedTextBlockStyle}" Margin="0,6,0,0" />
                     </StackPanel>
                 </Border>
@@ -80,8 +80,8 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <ProgressBar Grid.Column="0" Minimum="0" Maximum="100" Height="8" Value="{Binding UsedPercent}" Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource BorderSubtleBrush}" />
-                                    <TextBlock Grid.Column="1" Text="{Binding FreePercent, StringFormat={}{0:0}% free}" Margin="10,0,0,0" Style="{StaticResource MutedTextBlockStyle}" />
+                                    <ProgressBar Grid.Column="0" Minimum="0" Maximum="100" Height="8" Value="{Binding UsedPercent, Mode=OneWay}" Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource BorderSubtleBrush}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding FreePercent, Mode=OneWay, StringFormat={}{0:0}% free}" Margin="10,0,0,0" Style="{StaticResource MutedTextBlockStyle}" />
                                 </Grid>
                             </StackPanel>
                         </Border>
