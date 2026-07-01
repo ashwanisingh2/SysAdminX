@@ -19,6 +19,19 @@ public sealed class ShellViewModel : ObservableObject
     private IModuleMetadata? _selectedModule;
     private object? _currentViewModel;
     private string _moduleSearchText = string.Empty;
+    private bool _isCommandPaletteVisible;
+
+    public bool IsCommandPaletteVisible
+    {
+        get => _isCommandPaletteVisible;
+        set
+        {
+            if (SetProperty(ref _isCommandPaletteVisible, value) && value)
+            {
+                CommandSearchText = "";
+            }
+        }
+    }
 
     public ShellViewModel(IEnumerable<IModuleMetadata> modules, SettingsViewModel settingsViewModel, AdminPrivilegeService adminPrivilegeService, RollingFileLogger logger)
     {
@@ -32,6 +45,16 @@ public sealed class ShellViewModel : ObservableObject
         // Group by Category
         ModulesView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(IModuleMetadata.Category)));
         ModulesView.Filter = FilterModule;
+
+        ToggleCommandPaletteCommand = new RelayCommand(() => IsCommandPaletteVisible = !IsCommandPaletteVisible);
+        SelectCommandPaletteItemCommand = new RelayCommand((obj) => 
+        {
+            if (obj is IModuleMetadata m)
+            {
+                SelectedModule = m;
+                IsCommandPaletteVisible = false;
+            }
+        });
 
         SettingsCommand = new RelayCommand(OpenSettings);
         RelaunchAsAdministratorCommand = new RelayCommand(RelaunchAsAdministrator, () => !IsRunningAsAdministrator);
@@ -59,6 +82,7 @@ public sealed class ShellViewModel : ObservableObject
     public ObservableCollection<IModuleMetadata> FilteredModules { get; } = new();
 
     public ICommand ToggleCommandPaletteCommand { get; }
+    public ICommand SelectCommandPaletteItemCommand { get; }
 
     private void FilterCommands()
     {
