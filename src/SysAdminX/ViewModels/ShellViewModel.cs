@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Windows.Data;
 using System.Linq;
 using System.Collections.Generic;
+using System.Windows.Input;
 using SysAdminX.Core;
 using SysAdminX.Services;
 using System.Windows;
@@ -41,6 +42,44 @@ public sealed class ShellViewModel : ObservableObject
 
     public ObservableCollection<IModuleMetadata> Modules { get; }
     public ICollectionView ModulesView { get; }
+    private string _commandSearchText = "";
+    
+    public string CommandSearchText
+    {
+        get => _commandSearchText;
+        set
+        {
+            if (SetProperty(ref _commandSearchText, value))
+            {
+                FilterCommands();
+            }
+        }
+    }
+    
+    public ObservableCollection<IModuleMetadata> FilteredModules { get; } = new();
+
+    public ICommand ToggleCommandPaletteCommand { get; }
+
+    private void FilterCommands()
+    {
+        FilteredModules.Clear();
+        if (string.IsNullOrWhiteSpace(CommandSearchText))
+        {
+            foreach (var m in Modules.Take(10))
+            {
+                FilteredModules.Add(m);
+            }
+        }
+        else
+        {
+            var lower = CommandSearchText.ToLower();
+            var results = Modules.Where(m => m.Title.ToLower().Contains(lower) || m.Description.ToLower().Contains(lower)).Take(10);
+            foreach (var m in results)
+            {
+                FilteredModules.Add(m);
+            }
+        }
+    }
     public RelayCommand SettingsCommand { get; }
     public RelayCommand RelaunchAsAdministratorCommand { get; }
 

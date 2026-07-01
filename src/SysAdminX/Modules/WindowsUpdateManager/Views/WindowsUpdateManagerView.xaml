@@ -1,8 +1,70 @@
 <UserControl x:Class="SysAdminX.Modules.WindowsUpdateManager.Views.WindowsUpdateManagerView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="clr-namespace:SysAdminX.Modules.WindowsUpdateManager.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=viewmodels:WindowsUpdateManagerViewModel}"
              Background="Transparent">
-    <Grid>
-        <TextBlock Text="Welcome to WindowsUpdateManager" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Windows Update Manager" FontSize="28" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
+            <Button Content="Check for Updates" Command="{Binding ScanCommand}" Style="{DynamicResource PrimaryButton}" Margin="0,0,10,0"/>
+            <Button Content="Install Updates" Command="{Binding InstallCommand}" Style="{DynamicResource PrimaryButton}"/>
+            
+            <ProgressBar IsIndeterminate="True" 
+                         Visibility="{Binding IsScanning, Converter={StaticResource BoolToVis}}" 
+                         Width="100" Margin="20,0,0,0" Height="4"/>
+            <TextBlock Text="Scanning..." VerticalAlignment="Center" Margin="10,0,0,0" Foreground="{DynamicResource TextPrimaryBrush}"
+                       Visibility="{Binding IsScanning, Converter={StaticResource BoolToVis}}"/>
+            
+            <ProgressBar IsIndeterminate="True" 
+                         Visibility="{Binding IsInstalling, Converter={StaticResource BoolToVis}}" 
+                         Width="100" Margin="20,0,0,0" Height="4"/>
+            <TextBlock Text="Installing..." VerticalAlignment="Center" Margin="10,0,0,0" Foreground="{DynamicResource TextPrimaryBrush}"
+                       Visibility="{Binding IsInstalling, Converter={StaticResource BoolToVis}}"/>
+        </StackPanel>
+
+        <Border Style="{DynamicResource Card}" Grid.Row="2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Available Updates" FontSize="18" FontWeight="SemiBold" Margin="15" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Updates}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" Background="Transparent" BorderThickness="0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="300">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="TextWrapping" Value="Wrap"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="TextWrapping" Value="Wrap"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="150" FontWeight="Bold"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>
