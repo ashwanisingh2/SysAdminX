@@ -18,6 +18,21 @@ public sealed class AppServices
         PdfReportWriter = new PdfReportWriter(Logger);
         ReportCatalogService = new ReportCatalogService(DiagnosticsReportWriter.ReportsDirectory, Logger);
         LiveDiagnosticsService = new LiveDiagnosticsService(WindowsHealthService, DiskHealthService, DiagnosticsReportWriter, SettingsService, Logger);
+        NetworkService = new NetworkService(Logger);
+        WingetService = new WingetService(Logger);
+        SecurityService = new SecurityService(Logger);
+        SysinternalsService = new SysinternalsService(Logger);
+        GeminiService = new GeminiService(Logger);
+        OllamaService = new OllamaService(Logger);
+        AiAssistantService = new AiAssistantService(Logger, SettingsService, GeminiService, OllamaService);
+        CsvExportService = new CsvExportService(Logger);
+        SoftwareManagerService = new SoftwareManagerService(Logger);
+        BackupService = new BackupService(Logger);
+        MonitoringService = new MonitoringService(Logger);
+        ActiveDirectoryService = new ActiveDirectoryService(Logger);
+        RemoteSupportService = new RemoteSupportService(Logger);
+        Microsoft365Service = new Microsoft365Service(Logger, SettingsService);
+        PortableToolsService = new PortableToolsService(Logger);
     }
 
     public RollingFileLogger Logger { get; }
@@ -30,6 +45,21 @@ public sealed class AppServices
     public PdfReportWriter PdfReportWriter { get; }
     public ReportCatalogService ReportCatalogService { get; }
     public LiveDiagnosticsService LiveDiagnosticsService { get; }
+    public NetworkService NetworkService { get; }
+    public WingetService WingetService { get; }
+    public SecurityService SecurityService { get; }
+    public SysinternalsService SysinternalsService { get; }
+    public GeminiService GeminiService { get; }
+    public OllamaService OllamaService { get; }
+    public AiAssistantService AiAssistantService { get; }
+    public CsvExportService CsvExportService { get; }
+    public SoftwareManagerService SoftwareManagerService { get; }
+    public BackupService BackupService { get; }
+    public MonitoringService MonitoringService { get; }
+    public ActiveDirectoryService ActiveDirectoryService { get; }
+    public RemoteSupportService RemoteSupportService { get; }
+    public Microsoft365Service Microsoft365Service { get; }
+    public PortableToolsService PortableToolsService { get; }
 
     public static AppServices Initialize()
     {

@@ -2,6 +2,24 @@
 
 SysAdminX is a portable Windows IT admin toolkit built with C#/.NET 8 and WPF using a Windows 11 Settings-style Fluent visual shell.
 
+## Phase 3 implemented
+
+- **Software Manager**: full installed-software inventory from the registry (name, version, publisher, size, install date) with live filter and one-click uninstall.
+- **Backup**: folder backup to a destination as copied files or a timestamped ZIP archive, with progress, cancel, and open-output.
+- **Monitoring**: live CPU, memory, and disk activity via performance counters, with a rolling 60-sample history graph and pause/resume.
+- **Active Directory**: domain/forest/DC detection and search of users, groups, and computers (domain-joined machines).
+- **Remote Support**: launcher for built-in Windows remote/management tools (RDP, Quick Assist, Remote Assistance, Computer Management, Event Viewer, Services).
+- **Microsoft 365**: curated admin portal shortcuts and copy-ready PowerShell connection snippets (Graph, Exchange Online, Teams).
+- **Portable Tools**: one-click catalog of built-in Windows admin utilities (Task Manager, Registry Editor, Device Manager, Event Viewer, and more).
+
+## Phase 2 implemented
+
+- **Network module**: adapter list (IP/gateway/DNS/speed), ping, DNS lookup, traceroute (live hop streaming), and concurrent TCP port scan with well-known service hints.
+- **Winget module**: detects winget availability, lists installed packages, checks available upgrades, searches the catalog, and performs one-click upgrade of a selected package or all packages.
+- **Security module**: one-click baseline scan covering firewall profiles, local administrators, shared folders, auto-start services, BitLocker status, UAC, Remote Desktop, and the Guest account.
+- **Sysinternals module**: catalog of common tools with local detection, on-demand download from live.sysinternals.com (respects Offline Mode), launch, and tools-folder access.
+- **AI Assistant module**: fully offline, rule-based troubleshooting playbooks plus a PowerShell command generator. Optionally connect **Google Gemini** for online answers — paste a free API key, activate it, and the key is stored encrypted with Windows DPAPI (never plain text). Respects Offline Mode; falls back to local suggestions if Gemini is unavailable.
+
 ## Phase 1 implemented
 
 - App shell with left navigation for all requested modules.

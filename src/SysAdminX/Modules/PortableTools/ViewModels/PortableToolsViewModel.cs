@@ -1,11 +1,32 @@
-using SysAdminX.Modules.Placeholders.ViewModels;
+using System.Collections.ObjectModel;
+using SysAdminX.Core;
+using SysAdminX.Services;
 
 namespace SysAdminX.Modules.PortableTools.ViewModels;
 
-public sealed class PortableToolsViewModel : PlaceholderModuleViewModel
+public sealed class PortableToolsViewModel : ObservableObject
 {
-    public PortableToolsViewModel()
-        : base("Portable Tools", "Phase 2-ready portable tool catalog placeholder.")
+    private readonly PortableToolsService _service;
+    private readonly RollingFileLogger _logger;
+    private string _statusMessage = "Double-click or select a tool and launch it.";
+
+    public PortableToolsViewModel(PortableToolsService service, RollingFileLogger logger)
     {
+        _service = service;
+        _logger = logger;
+        Tools = new ObservableCollection<PortableTool>(_service.GetTools());
+        LaunchCommand = new RelayCommand(param => Launch(param as PortableTool));
+    }
+
+    public ObservableCollection<PortableTool> Tools { get; }
+    public RelayCommand LaunchCommand { get; }
+    public string StatusMessage { get => _statusMessage; private set => SetProperty(ref _statusMessage, value); }
+
+    private void Launch(PortableTool? tool)
+    {
+        if (tool is null) return;
+        StatusMessage = _service.Launch(tool)
+            ? $"Launched {tool.Name}."
+            : $"Could not launch {tool.Name}. It may require elevation or a different Windows edition.";
     }
 }

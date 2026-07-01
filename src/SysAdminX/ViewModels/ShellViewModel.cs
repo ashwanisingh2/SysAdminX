@@ -1,4 +1,6 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Windows.Data;
 using SysAdminX.Core;
 using SysAdminX.Models;
 using SysAdminX.Modules.LiveDiagnostics.ViewModels;
@@ -27,6 +29,7 @@ public sealed class ShellViewModel : ObservableObject
     private readonly SettingsViewModel _settingsViewModel;
     private ModuleDefinition? _selectedModule;
     private object? _currentViewModel;
+    private string _moduleSearchText = string.Empty;
 
     public ShellViewModel(AppServices services)
     {
@@ -37,13 +40,36 @@ public sealed class ShellViewModel : ObservableObject
         RelaunchAsAdministratorCommand = new RelayCommand(RelaunchAsAdministrator, () => !IsRunningAsAdministrator);
 
         RegisterModules(services);
+
+        ModulesView = CollectionViewSource.GetDefaultView(Modules);
+        ModulesView.Filter = FilterModule;
+
         SelectedModule = Modules.FirstOrDefault();
         services.Logger.Info("Shell initialized.");
     }
 
     public ObservableCollection<ModuleDefinition> Modules { get; }
+    public ICollectionView ModulesView { get; }
     public RelayCommand SettingsCommand { get; }
     public RelayCommand RelaunchAsAdministratorCommand { get; }
+
+    public string ModuleSearchText
+    {
+        get => _moduleSearchText;
+        set
+        {
+            if (SetProperty(ref _moduleSearchText, value))
+                ModulesView.Refresh();
+        }
+    }
+
+    private bool FilterModule(object obj)
+    {
+        if (string.IsNullOrWhiteSpace(ModuleSearchText)) return true;
+        if (obj is not ModuleDefinition m) return false;
+        return m.Title.Contains(ModuleSearchText, StringComparison.OrdinalIgnoreCase)
+               || m.Description.Contains(ModuleSearchText, StringComparison.OrdinalIgnoreCase);
+    }
 
     public bool IsRunningAsAdministrator => _services.AdminPrivilegeService.IsRunningAsAdministrator;
 
@@ -90,19 +116,19 @@ public sealed class ShellViewModel : ObservableObject
             new WindowsHealthViewModel(services.WindowsHealthService, services.Logger),
             "Live WMI-based endpoint health overview."));
 
-        Modules.Add(new ModuleDefinition("Network", "\uE968", new NetworkViewModel(), "Phase 2-ready networking tools placeholder."));
-        Modules.Add(new ModuleDefinition("Active Directory", "\uE77B", new ActiveDirectoryViewModel(), "Phase 2-ready AD administration placeholder."));
-        Modules.Add(new ModuleDefinition("Microsoft 365", "\uE774", new Microsoft365ViewModel(), "Phase 2-ready Microsoft 365 administration placeholder."));
-        Modules.Add(new ModuleDefinition("Software Manager", "\uE74C", new SoftwareManagerViewModel(), "Phase 2-ready software inventory and deployment placeholder."));
-        Modules.Add(new ModuleDefinition("Backup", "\uE777", new BackupViewModel(), "Phase 2-ready backup management placeholder."));
-        Modules.Add(new ModuleDefinition("Monitoring", "\uE9D2", new MonitoringViewModel(), "Phase 2-ready monitoring dashboard placeholder."));
-        Modules.Add(new ModuleDefinition("Security", "\uE72E", new SecurityViewModel(), "Phase 2-ready security toolkit placeholder."));
+        Modules.Add(new ModuleDefinition("Network", "\uE968", new NetworkViewModel(services.NetworkService, services.Logger), "Adapters, ping, DNS, traceroute, and port scan."));
+        Modules.Add(new ModuleDefinition("Active Directory", "\uE77B", new ActiveDirectoryViewModel(services.ActiveDirectoryService, services.Logger), "Search domain users, groups, and computers."));
+        Modules.Add(new ModuleDefinition("Microsoft 365", "\uE774", new Microsoft365ViewModel(services.Microsoft365Service, services.Logger), "Admin portal shortcuts and PowerShell connection snippets."));
+        Modules.Add(new ModuleDefinition("Software Manager", "\uE74C", new SoftwareManagerViewModel(services.SoftwareManagerService, services.CsvExportService, services.Logger), "Installed software inventory with uninstall and CSV export."));
+        Modules.Add(new ModuleDefinition("Backup", "\uE777", new BackupViewModel(services.BackupService, services.Logger), "Folder backup to files or a timestamped ZIP."));
+        Modules.Add(new ModuleDefinition("Monitoring", "\uE9D2", new MonitoringViewModel(services.MonitoringService, services.Logger), "Live CPU, memory, and disk activity with history."));
+        Modules.Add(new ModuleDefinition("Security", "\uE72E", new SecurityViewModel(services.SecurityService, services.CsvExportService, services.Logger), "Firewall, local admins, shares, services, BitLocker, UAC, RDP."));
         Modules.Add(new ModuleDefinition("Reporting", "\uE9F9", new ReportingViewModel(services.ReportCatalogService, services.Logger), "Phase 2-ready reports center placeholder."));
-        Modules.Add(new ModuleDefinition("AI Assistant", "\uEA80", new AiAssistantViewModel(), "Phase 2-ready AI assistant placeholder; respects Offline Mode."));
-        Modules.Add(new ModuleDefinition("Sysinternals", "\uE756", new SysinternalsViewModel(), "Phase 2-ready Sysinternals launcher placeholder."));
-        Modules.Add(new ModuleDefinition("Winget", "\uE896", new WingetViewModel(), "Phase 2-ready Winget package operations placeholder."));
-        Modules.Add(new ModuleDefinition("Portable Tools", "\uE8B7", new PortableToolsViewModel(), "Phase 2-ready portable tool catalog placeholder."));
-        Modules.Add(new ModuleDefinition("Remote Support", "\uE8AF", new RemoteSupportViewModel(), "Phase 2-ready remote assistance placeholder."));
+        Modules.Add(new ModuleDefinition("AI Assistant", "\uEA80", new AiAssistantViewModel(services.AiAssistantService, services.SettingsService, services.GeminiService, services.OllamaService, services.Logger), "Offline + optional Gemini/Ollama online AI."));
+        Modules.Add(new ModuleDefinition("Sysinternals", "\uE756", new SysinternalsViewModel(services.SysinternalsService, services.SettingsService, services.Logger), "Launch or download Sysinternals tools."));
+        Modules.Add(new ModuleDefinition("Winget", "\uE896", new WingetViewModel(services.WingetService, services.CsvExportService, services.Logger), "Installed apps, upgrades, search, and one-click upgrade."));
+        Modules.Add(new ModuleDefinition("Portable Tools", "\uE8B7", new PortableToolsViewModel(services.PortableToolsService, services.Logger), "One-click launch of built-in Windows admin utilities."));
+        Modules.Add(new ModuleDefinition("Remote Support", "\uE8AF", new RemoteSupportViewModel(services.RemoteSupportService, services.Logger), "Launch built-in Windows remote and management tools."));
 
         Modules.Add(new ModuleDefinition(
             "Live Diagnostics",
