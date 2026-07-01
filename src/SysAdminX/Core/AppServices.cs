@@ -34,6 +34,10 @@ public sealed class AppServices
         Microsoft365Service = new Microsoft365Service(Logger, SettingsService);
         PortableToolsService = new PortableToolsService(Logger);
         CleanupService = new CleanupService(Logger);
+        StartupManagerService = new StartupManagerService(Logger);
+        ProcessMonitorService = new ProcessMonitorService(Logger);
+        HardwareInventoryService = new HardwareInventoryService(Logger);
+        HealthScoreService = new HealthScoreService(WindowsHealthService, DiskHealthService, Logger);
     }
 
     public RollingFileLogger Logger { get; }
@@ -62,6 +66,10 @@ public sealed class AppServices
     public Microsoft365Service Microsoft365Service { get; }
     public PortableToolsService PortableToolsService { get; }
     public CleanupService CleanupService { get; }
+    public StartupManagerService StartupManagerService { get; }
+    public ProcessMonitorService ProcessMonitorService { get; }
+    public HardwareInventoryService HardwareInventoryService { get; }
+    public HealthScoreService HealthScoreService { get; }
 
     public static AppServices Initialize()
     {

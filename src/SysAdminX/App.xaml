@@ -35,6 +35,14 @@
              xmlns:portableViews="clr-namespace:SysAdminX.Modules.PortableTools.Views"
              xmlns:cleanupVm="clr-namespace:SysAdminX.Modules.SystemCleanup.ViewModels"
              xmlns:cleanupViews="clr-namespace:SysAdminX.Modules.SystemCleanup.Views"
+             xmlns:startupVm="clr-namespace:SysAdminX.Modules.StartupManager.ViewModels"
+             xmlns:startupViews="clr-namespace:SysAdminX.Modules.StartupManager.Views"
+             xmlns:procVm="clr-namespace:SysAdminX.Modules.ProcessMonitor.ViewModels"
+             xmlns:procViews="clr-namespace:SysAdminX.Modules.ProcessMonitor.Views"
+             xmlns:hwVm="clr-namespace:SysAdminX.Modules.HardwareInventory.ViewModels"
+             xmlns:hwViews="clr-namespace:SysAdminX.Modules.HardwareInventory.Views"
+             xmlns:scoreVm="clr-namespace:SysAdminX.Modules.HealthScore.ViewModels"
+             xmlns:scoreViews="clr-namespace:SysAdminX.Modules.HealthScore.Views"
              xmlns:placeholderVm="clr-namespace:SysAdminX.Modules.Placeholders.ViewModels"
              xmlns:placeholderViews="clr-namespace:SysAdminX.Modules.Placeholders.Views">
     <Application.Resources>
@@ -95,6 +103,18 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type cleanupVm:SystemCleanupViewModel}">
                 <cleanupViews:SystemCleanupView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type startupVm:StartupManagerViewModel}">
+                <startupViews:StartupManagerView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type procVm:ProcessMonitorViewModel}">
+                <procViews:ProcessMonitorView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type hwVm:HardwareInventoryViewModel}">
+                <hwViews:HardwareInventoryView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type scoreVm:HealthScoreViewModel}">
+                <scoreViews:HealthScoreView />
             </DataTemplate>
             <DataTemplate DataType="{x:Type placeholderVm:PlaceholderModuleViewModel}">
                 <placeholderViews:PlaceholderView />
