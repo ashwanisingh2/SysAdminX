@@ -33,6 +33,7 @@ public sealed class AppServices
         RemoteSupportService = new RemoteSupportService(Logger);
         Microsoft365Service = new Microsoft365Service(Logger, SettingsService);
         PortableToolsService = new PortableToolsService(Logger);
+        CleanupService = new CleanupService(Logger);
     }
 
     public RollingFileLogger Logger { get; }
@@ -60,6 +61,7 @@ public sealed class AppServices
     public RemoteSupportService RemoteSupportService { get; }
     public Microsoft365Service Microsoft365Service { get; }
     public PortableToolsService PortableToolsService { get; }
+    public CleanupService CleanupService { get; }
 
     public static AppServices Initialize()
     {

@@ -33,6 +33,8 @@
              xmlns:m365Views="clr-namespace:SysAdminX.Modules.Microsoft365.Views"
              xmlns:portableVm="clr-namespace:SysAdminX.Modules.PortableTools.ViewModels"
              xmlns:portableViews="clr-namespace:SysAdminX.Modules.PortableTools.Views"
+             xmlns:cleanupVm="clr-namespace:SysAdminX.Modules.SystemCleanup.ViewModels"
+             xmlns:cleanupViews="clr-namespace:SysAdminX.Modules.SystemCleanup.Views"
              xmlns:placeholderVm="clr-namespace:SysAdminX.Modules.Placeholders.ViewModels"
              xmlns:placeholderViews="clr-namespace:SysAdminX.Modules.Placeholders.Views">
     <Application.Resources>
@@ -90,6 +92,9 @@
             </DataTemplate>
             <DataTemplate DataType="{x:Type portableVm:PortableToolsViewModel}">
                 <portableViews:PortableToolsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type cleanupVm:SystemCleanupViewModel}">
+                <cleanupViews:SystemCleanupView />
             </DataTemplate>
             <DataTemplate DataType="{x:Type placeholderVm:PlaceholderModuleViewModel}">
                 <placeholderViews:PlaceholderView />

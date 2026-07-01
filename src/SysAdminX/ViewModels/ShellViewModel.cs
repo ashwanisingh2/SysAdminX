@@ -19,6 +19,7 @@ using SysAdminX.Modules.Sysinternals.ViewModels;
 using SysAdminX.Modules.Winget.ViewModels;
 using SysAdminX.Modules.PortableTools.ViewModels;
 using SysAdminX.Modules.RemoteSupport.ViewModels;
+using SysAdminX.Modules.SystemCleanup.ViewModels;
 using System.Windows;
 
 namespace SysAdminX.ViewModels;
@@ -122,6 +123,7 @@ public sealed class ShellViewModel : ObservableObject
         Modules.Add(new ModuleDefinition("Software Manager", "\uE74C", new SoftwareManagerViewModel(services.SoftwareManagerService, services.CsvExportService, services.Logger), "Installed software inventory with uninstall and CSV export."));
         Modules.Add(new ModuleDefinition("Backup", "\uE777", new BackupViewModel(services.BackupService, services.Logger), "Folder backup to files or a timestamped ZIP."));
         Modules.Add(new ModuleDefinition("Monitoring", "\uE9D2", new MonitoringViewModel(services.MonitoringService, services.Logger), "Live CPU, memory, and disk activity with history."));
+        Modules.Add(new ModuleDefinition("System Cleanup", "\uE74D", new SystemCleanupViewModel(services.CleanupService, services.Logger), "Scan and safely reclaim disk space (temp, caches, Recycle Bin)."));
         Modules.Add(new ModuleDefinition("Security", "\uE72E", new SecurityViewModel(services.SecurityService, services.CsvExportService, services.Logger), "Firewall, local admins, shares, services, BitLocker, UAC, RDP."));
         Modules.Add(new ModuleDefinition("Reporting", "\uE9F9", new ReportingViewModel(services.ReportCatalogService, services.Logger), "Phase 2-ready reports center placeholder."));
         Modules.Add(new ModuleDefinition("AI Assistant", "\uEA80", new AiAssistantViewModel(services.AiAssistantService, services.SettingsService, services.GeminiService, services.OllamaService, services.Logger), "Offline + optional Gemini/Ollama online AI."));
