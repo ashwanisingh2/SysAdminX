@@ -1,0 +1,34 @@
+<UserControl x:Class="SysAdminX.Modules.HardwareInventory.Views.HardwareInventoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Hardware Inventory" Style="{StaticResource PageTitleStyle}" />
+                    <TextBlock Text="Read-only asset inventory: CPU, GPU, RAM, motherboard, BIOS, disks, and system." Style="{StaticResource MutedTextBlockStyle}" FontSize="14" TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button Content="Refresh" Command="{Binding RefreshCommand}" Margin="0,0,10,0" />
+                    <Button Content="Export CSV" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding ExportCsvCommand}" />
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource MutedTextBlockStyle}" Margin="0,0,0,14" TextWrapping="Wrap" />
+
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="16" Padding="1" Margin="0,0,0,22">
+                <DataGrid ItemsSource="{Binding Items}" MinHeight="460">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="0.8*" />
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="1.8*" />
+                        <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="2.4*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

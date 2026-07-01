@@ -20,6 +20,10 @@ using SysAdminX.Modules.Winget.ViewModels;
 using SysAdminX.Modules.PortableTools.ViewModels;
 using SysAdminX.Modules.RemoteSupport.ViewModels;
 using SysAdminX.Modules.SystemCleanup.ViewModels;
+using SysAdminX.Modules.StartupManager.ViewModels;
+using SysAdminX.Modules.ProcessMonitor.ViewModels;
+using SysAdminX.Modules.HardwareInventory.ViewModels;
+using SysAdminX.Modules.HealthScore.ViewModels;
 using System.Windows;
 
 namespace SysAdminX.ViewModels;
@@ -124,6 +128,10 @@ public sealed class ShellViewModel : ObservableObject
         Modules.Add(new ModuleDefinition("Backup", "\uE777", new BackupViewModel(services.BackupService, services.Logger), "Folder backup to files or a timestamped ZIP."));
         Modules.Add(new ModuleDefinition("Monitoring", "\uE9D2", new MonitoringViewModel(services.MonitoringService, services.Logger), "Live CPU, memory, and disk activity with history."));
         Modules.Add(new ModuleDefinition("System Cleanup", "\uE74D", new SystemCleanupViewModel(services.CleanupService, services.Logger), "Scan and safely reclaim disk space (temp, caches, Recycle Bin)."));
+        Modules.Add(new ModuleDefinition("Health Score", "\uEC0F", new HealthScoreViewModel(services.HealthScoreService, services.Logger), "One combined 0-100 system health score with suggestions."));
+        Modules.Add(new ModuleDefinition("Startup Manager", "\uE7B8", new StartupManagerViewModel(services.StartupManagerService, services.Logger), "Enable/disable startup programs (reversible)."));
+        Modules.Add(new ModuleDefinition("Process Monitor", "\uE9D9", new ProcessMonitorViewModel(services.ProcessMonitorService, services.Logger), "Live processes with CPU/memory and end-task."));
+        Modules.Add(new ModuleDefinition("Hardware Inventory", "\uE950", new HardwareInventoryViewModel(services.HardwareInventoryService, services.CsvExportService, services.Logger), "CPU, GPU, RAM, motherboard, BIOS, disks — with CSV export."));
         Modules.Add(new ModuleDefinition("Security", "\uE72E", new SecurityViewModel(services.SecurityService, services.CsvExportService, services.Logger), "Firewall, local admins, shares, services, BitLocker, UAC, RDP."));
         Modules.Add(new ModuleDefinition("Reporting", "\uE9F9", new ReportingViewModel(services.ReportCatalogService, services.Logger), "Phase 2-ready reports center placeholder."));
         Modules.Add(new ModuleDefinition("AI Assistant", "\uEA80", new AiAssistantViewModel(services.AiAssistantService, services.SettingsService, services.GeminiService, services.OllamaService, services.Logger), "Offline + optional Gemini/Ollama online AI."));
