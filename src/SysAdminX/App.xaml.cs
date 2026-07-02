@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Linq;
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using SysAdminX.Core;
@@ -52,6 +54,21 @@ public partial class App : Application
         services.AddSingleton(legacyServices.SettingsService);
         services.AddSingleton(legacyServices.ThemeService);
         services.AddSingleton(legacyServices.DiagnosticsReportWriter);
+
+        // Auto-register Services
+        var serviceTypes = System.Reflection.Assembly.GetExecutingAssembly()
+            .GetTypes()
+            .Where(t => t.IsClass && !t.IsAbstract && t.Namespace == "SysAdminX.Services" && t.Name.EndsWith("Service") && !t.GetInterfaces().Any(i => i.Name == "I" + t.Name) && !t.GetConstructors().Any(c => c.GetParameters().Any(p => p.ParameterType == typeof(string))));
+            
+        foreach (var service in serviceTypes)
+        {
+            services.AddSingleton(service);
+        }
+
+        // Register ReportCatalogService manually
+        services.AddSingleton(provider => new ReportCatalogService(
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Reports"), 
+            provider.GetRequiredService<RollingFileLogger>()));
 
         // Auto-register ViewModels (Modules)
         var moduleType = typeof(IModuleMetadata);
