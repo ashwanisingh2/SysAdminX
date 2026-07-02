@@ -2,7 +2,7 @@ using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Threading;
-using SysAdminX.Core;
+
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.ProcessMonitor.ViewModels;

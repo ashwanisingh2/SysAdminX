@@ -2,7 +2,31 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Background="Transparent">
-    <Grid>
-        <TextBlock Text="Welcome to BsodAnalyzer" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="BSOD Analyzer" FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="{Binding Status}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Summary}" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" Margin="0,6,0,0" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                <Button Content="Refresh" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                <Button Content="Open dump folder" Command="{Binding OpenDumpFolderCommand}" Style="{StaticResource PrimaryButton}" />
+            </StackPanel>
+        </Grid>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Crashes}" AutoGenerateColumns="False" IsReadOnly="True" Style="{StaticResource DataGridFluentStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="When" Binding="{Binding When}" Width="1.2*" />
+                <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="1*" />
+                <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="3*" />
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </UserControl>

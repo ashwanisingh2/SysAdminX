@@ -1,8 +1,67 @@
 <UserControl x:Class="SysAdminX.Modules.DriverManager.Views.DriverManagerView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="clr-namespace:SysAdminX.Modules.DriverManager.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=viewmodels:DriverManagerViewModel}"
              Background="Transparent">
-    <Grid>
-        <TextBlock Text="Welcome to DriverManager" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+    
+    <Grid Margin="0,0,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Driver Manager" FontSize="28" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="View installed third-party drivers." Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+        </StackPanel>
+        
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+            <Grid>
+                <DataGrid ItemsSource="{Binding Drivers}" AutoGenerateColumns="False" IsReadOnly="True" Style="{StaticResource DataGridFluentStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Provider" Binding="{Binding ProviderName}" Width="1.5*" />
+                        <DataGridTextColumn Header="Class" Binding="{Binding ClassName}" Width="*" />
+                        <DataGridTextColumn Header="Original Name" Binding="{Binding OriginalName}" Width="1.5*" />
+                        <DataGridTextColumn Header="Published Name" Binding="{Binding PublishedName}" Width="*" />
+                        <DataGridTextColumn Header="Version / Date" Binding="{Binding DriverVersion}" Width="1.5*" />
+                        <DataGridTextColumn Header="Signer" Binding="{Binding SignerName}" Width="1.5*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                
+                <TextBlock Text="Loading drivers..." 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center" 
+                           Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}" 
+                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                
+                <TextBlock Text="No drivers found." 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center" 
+                           Foreground="{DynamicResource TextSecondaryBrush}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Drivers.Count}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsLoading}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Refresh" Command="{Binding RefreshCommand}" Style="{StaticResource PrimaryButton}"/>
+        </StackPanel>
     </Grid>
 </UserControl>

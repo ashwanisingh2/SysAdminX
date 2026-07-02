@@ -2,7 +2,7 @@ using SysAdminX.Core;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows.Data;
-using SysAdminX.Core;
+
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.SoftwareManager.ViewModels;

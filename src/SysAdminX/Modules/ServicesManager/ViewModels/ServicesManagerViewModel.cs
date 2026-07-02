@@ -11,7 +11,7 @@ namespace SysAdminX.Modules.ServicesManager.ViewModels
     public class ServiceItemViewModel : ObservableObject
     {
         private readonly ServiceController _controller;
-        private string _status;
+        private string _status = string.Empty;
 
         public ServiceItemViewModel(ServiceController controller)
         {
@@ -62,7 +62,7 @@ namespace SysAdminX.Modules.ServicesManager.ViewModels
         private string _searchQuery = "";
         private ObservableCollection<ServiceItemViewModel> _allServices = new();
         private ObservableCollection<ServiceItemViewModel> _filteredServices = new();
-        private ServiceItemViewModel _selectedService;
+        private ServiceItemViewModel? _selectedService;
 
         public ServicesManagerViewModel()
         {
@@ -100,7 +100,7 @@ namespace SysAdminX.Modules.ServicesManager.ViewModels
             set => SetProperty(ref _filteredServices, value);
         }
 
-        public ServiceItemViewModel SelectedService
+        public ServiceItemViewModel? SelectedService
         {
             get => _selectedService;
             set

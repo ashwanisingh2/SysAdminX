@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
-using SysAdminX.Core;
+
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.Settings.ViewModels;

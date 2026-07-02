@@ -56,8 +56,10 @@ public class WindowsUpdateManagerViewModel : ObservableObject, IModuleMetadata
             {
                 try
                 {
-                    Type t = Type.GetTypeFromProgID("Microsoft.Update.Session");
-                    dynamic session = Activator.CreateInstance(t);
+                    Type? t = Type.GetTypeFromProgID("Microsoft.Update.Session");
+                    if (t == null) throw new Exception("COM type Microsoft.Update.Session not found.");
+                    dynamic? session = Activator.CreateInstance(t);
+                    if (session == null) throw new Exception("Failed to create Microsoft.Update.Session.");
                     dynamic searcher = session.CreateUpdateSearcher();
                     dynamic searchResult = searcher.Search("IsInstalled=0");
 

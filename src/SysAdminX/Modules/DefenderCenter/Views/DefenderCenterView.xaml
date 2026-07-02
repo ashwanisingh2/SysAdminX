@@ -2,7 +2,49 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Background="Transparent">
-    <Grid>
-        <TextBlock Text="Welcome to DefenderCenter" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="20">
+        <StackPanel>
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Defender Center" FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{Binding Status}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button Content="Refresh" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                    <Button Content="Update signatures" Command="{Binding UpdateSignaturesCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                    <Button Content="Quick scan" Command="{Binding QuickScanCommand}" Style="{StaticResource PrimaryButton}" />
+                </StackPanel>
+            </Grid>
+
+            <WrapPanel>
+                <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="16" Padding="18" Margin="0,0,14,14" Width="240" MinHeight="110">
+                    <StackPanel>
+                        <TextBlock Text="Antivirus" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding AntivirusEnabled}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="16" Padding="18" Margin="0,0,14,14" Width="240" MinHeight="110">
+                    <StackPanel>
+                        <TextBlock Text="Real-time protection" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding RealtimeProtection}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="16" Padding="18" Margin="0,0,14,14" Width="300" MinHeight="110">
+                    <StackPanel>
+                        <TextBlock Text="Signature version" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding SignatureVersion}" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="16" Padding="18" Margin="0,0,14,14" Width="260" MinHeight="110">
+                    <StackPanel>
+                        <TextBlock Text="Last quick scan" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding LastQuickScan}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6,0,6" />
+                        <TextBlock Text="Last full scan" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding LastFullScan}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>

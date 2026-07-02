@@ -2,7 +2,60 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Background="Transparent">
-    <Grid>
-        <TextBlock Text="Welcome to BatteryHealth" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
-    </Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="20">
+        <StackPanel>
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Battery Health" FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{Binding Status}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button Content="Refresh" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                    <Button Content="Detailed report" Command="{Binding GenerateReportCommand}" Style="{StaticResource PrimaryButton}" />
+                </StackPanel>
+            </Grid>
+
+            <WrapPanel>
+                <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="16" Padding="18" Margin="0,0,14,14" Width="220" MinHeight="120">
+                    <StackPanel>
+                        <TextBlock Text="Charge" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding ChargePercent}" FontSize="34" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="16" Padding="18" Margin="0,0,14,14" Width="220" MinHeight="120">
+                    <StackPanel>
+                        <TextBlock Text="Wear level" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding WearLevel}" FontSize="34" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="16" Padding="18" Margin="0,0,14,14" Width="300" MinHeight="120">
+                    <StackPanel>
+                        <TextBlock Text="Power state" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding PowerState}" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="16" Padding="18" Margin="0,4,14,0" Width="540" HorizontalAlignment="Left">
+                <StackPanel>
+                    <TextBlock Text="Capacity" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Designed" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" />
+                            <TextBlock Text="{Binding DesignedCapacity}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="16" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Full charge" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" />
+                            <TextBlock Text="{Binding FullChargeCapacity}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="16" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>

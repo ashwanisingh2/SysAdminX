@@ -1,6 +1,6 @@
 using SysAdminX.Core;
 using System.Collections.ObjectModel;
-using SysAdminX.Core;
+
 using SysAdminX.Services;
 
 namespace SysAdminX.Modules.HealthScore.ViewModels;

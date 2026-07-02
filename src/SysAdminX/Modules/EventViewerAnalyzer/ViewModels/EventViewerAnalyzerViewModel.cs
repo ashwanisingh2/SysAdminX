@@ -10,12 +10,12 @@ namespace SysAdminX.Modules.EventViewerAnalyzer.ViewModels
 {
     public class EventLogItem : ObservableObject
     {
-        public string LogName { get; set; }
-        public string Source { get; set; }
-        public string EntryType { get; set; }
+        public string LogName { get; set; } = string.Empty;
+        public string Source { get; set; } = string.Empty;
+        public string EntryType { get; set; } = string.Empty;
         public int EventId { get; set; }
         public DateTime TimeGenerated { get; set; }
-        public string Message { get; set; }
+        public string Message { get; set; } = string.Empty;
     }
 
     public class EventViewerAnalyzerViewModel : ObservableObject, IModuleMetadata
@@ -99,7 +99,7 @@ namespace SysAdminX.Modules.EventViewerAnalyzer.ViewModels
                     });
                 });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 // Accessing Security log might require Admin rights
             }

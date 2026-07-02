@@ -1,8 +1,74 @@
 <UserControl x:Class="SysAdminX.Modules.BrowserHygiene.Views.BrowserHygieneView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="clr-namespace:SysAdminX.Modules.BrowserHygiene.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=viewmodels:BrowserHygieneViewModel}"
              Background="Transparent">
-    <Grid>
-        <TextBlock Text="Welcome to BrowserHygiene" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+    
+    <Grid Margin="0,0,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Browser Hygiene" FontSize="28" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Scan and clean browser caches to free up disk space." Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+        </StackPanel>
+        
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+            <Grid>
+                <DataGrid ItemsSource="{Binding Caches}" AutoGenerateColumns="False" CanUserAddRows="False" Style="{StaticResource DataGridFluentStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="Select">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        
+                        <DataGridTextColumn Header="Browser" Binding="{Binding BrowserName}" Width="*" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="2*" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Size" Binding="{Binding SizeString}" Width="*" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" IsReadOnly="True" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                
+                <TextBlock Text="Scanning caches..." 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center" 
+                           Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibility}}" 
+                           Foreground="{DynamicResource TextSecondaryBrush}"/>
+                
+                <TextBlock Text="No caches found." 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Center" 
+                           Foreground="{DynamicResource TextSecondaryBrush}">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Caches.Count}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsScanning}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Scan Again" Command="{Binding ScanCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0"/>
+            <Button Content="Clean Selected" Command="{Binding CleanCommand}" Style="{StaticResource DangerButton}"/>
+        </StackPanel>
     </Grid>
 </UserControl>
