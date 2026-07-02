@@ -70,11 +70,19 @@ public partial class App : Application
             Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Reports"), 
             provider.GetRequiredService<RollingFileLogger>()));
 
+        // Register CsvExportService manually
+        services.AddSingleton(provider => new CsvExportService(
+            provider.GetRequiredService<RollingFileLogger>()));
+            
+        // Register SysinternalsService manually
+        services.AddSingleton(provider => new SysinternalsService(
+            provider.GetRequiredService<RollingFileLogger>()));
+
         // Auto-register ViewModels (Modules)
         var moduleType = typeof(IModuleMetadata);
         var viewModels = System.Reflection.Assembly.GetExecutingAssembly()
             .GetTypes()
-            .Where(t => t.IsClass && !t.IsAbstract && moduleType.IsAssignableFrom(t) && t.Name.EndsWith("ViewModel"));
+            .Where(t => t.IsClass && !t.IsAbstract && moduleType.IsAssignableFrom(t) && t.Name.EndsWith("ViewModel") && t.Name != "PlaceholderModuleViewModel");
             
         foreach (var vm in viewModels)
         {
